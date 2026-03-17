@@ -39,16 +39,18 @@
                         <span class="likes-count">&#9829; <span class="like-count">{{postInfo.likes}}</span></span>
 
                         <div class="like-actions">
-                            <form action="/record-like" method="post" onsubmit="showLikedMessage()" id="like-form">
+                            <form action="/record-like" method="post" onsubmit="highlightLiked(this)" id="like-form">
                                 <input type="hidden" name="postid" value="{{ postInfo.postid }}">
-                                <span id="like-message" class="emoji" style="display: none;">&#x1F44D;</span>
-                                <button type="submit" class="btn-like">Like</button>
+                                <button type="submit" class="btn-like">
+                                    <span class="emoji">&#x1F44D;</span> Like
+                                </button>
                             </form>
 
-                            <form action="/record-unlike" method="post" onsubmit="showUnlikedMessage()" id="undo-like-form">
+                            <form action="/record-unlike" method="post" onsubmit="highlightUnliked(this)" id="undo-like-form">
                                 <input type="hidden" name="postid" value="{{ postInfo.postid }}">
-                                <span id="unlike-message" class="emoji" style="display: none;">&#x1F44E;</span>
-                                <button type="submit" class="btn-unlike">Undo Like</button>
+                                <button type="submit" class="btn-unlike">
+                                    <span class="emoji">&#x1F44E;</span> Undo Like
+                                </button>
                             </form>
                         </div>
                     </div>

@@ -91,13 +91,17 @@ function submitNewPost() {
 }
 // https://medium.com/swlh/javascript-how-to-create-a-like-button-3716c33b1879
 
-function showLikedMessage() {
-    document.getElementById("like-message").style.display = "inline";
-    document.getElementById("unlike-message").style.display = "none";
+function highlightLiked(form) {
+    const card = form.closest('.post-card');
+    const unlikeBtn = card.querySelector('.btn-unlike');
+    if (unlikeBtn) unlikeBtn.classList.remove('active');
+    form.querySelector('.btn-like').classList.add('active');
 }
 
-function showUnlikedMessage() {
-    document.getElementById("like-message").style.display = "none";
-    document.getElementById("unlike-message").style.display = "inline";
+function highlightUnliked(form) {
+    const card = form.closest('.post-card');
+    const likeBtn = card.querySelector('.btn-like');
+    if (likeBtn) likeBtn.classList.remove('active');
+    form.querySelector('.btn-unlike').classList.add('active');
 }
 
