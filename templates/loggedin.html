@@ -3,82 +3,76 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hobbied</title>
+    <title>ForumBoard</title>
     <link rel="shortcut icon" type="image/png" href="../static/images/icon.png">
     <link rel="stylesheet" type="text/css" href="../static/loggedinstyle.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha384-VKXo9Aq+OHEITVZHv2nW5/efc/ClfXpUf+YfTFJvHpzKC+hrjlZ2jpzUV2gSLvWK" crossorigin="anonymous">
 </head>
 <body onload="available_posts_listen()">
-    <div class="wrapper">
-        <div class="contents" id="black-box">
-            <div class="name-holder" id="username-holder">
-                <span>Welcome {{Username}}!</span>
-                <!-- Logout button -->
-                <form action="/logout" method="post">
-                    <button type="submit" class="logout-button">Logout</button>
-                </form>
-            </div>
-        </div>
-        <div class="scrollable" id="posts">
-            <!-- New Post button, not completed yet -->
-            <button class="new-post-button" onclick="newPost()">New Post</button>
-            
-            <!-- Iterate over postsInfo to display posts -->
-            {% for postInfo in postsInfo %}
-                <div class="singular-post" onclick="post_navigate()">
-                    <!-- Display post information -->
-                    <h2 class="post-title">{{postInfo.postTitle}}</h2>
-                    <h3 class="post-info">Posted by {{postInfo.username}}, on {{postInfo.time}}</h3>
-                    <h3 class="post-desc">Message: {{postInfo.postDesc}}</h3>
-                    <h3 class="post-likes">Likes: <span class="like-count">{{postInfo.likes}}</span></h3>
-                    
-                    <!-- Display post image if available -->
-                    <div id="image-fix">
-                        {% if postInfo.image_message %}
-                        <img src="{{ postInfo.image_message }}" alt="Post Image" class="post-image">
-                        {% endif %}
-                    </div>
-                     <div id="video-fix">
-                        {% if postInfo.video_message %}
-                        <video width="20" height="20" controls>
-                            <source src="{{ postInfo.video_message }}" type="video/mp4" class="post-video">
-                            Your browser does not support the video tag.
-                        </video>
-                        {% endif %}
-                    </div>
-                
-                    <!-- Like and Unlike buttons -->
-                    <div class="like-dislike">
-                       
-                       
-                        <form action="/record-like" method="post" onsubmit="showLikedMessage()" id="like-form">
-                            <!-- Assign the postid specific to the post -->
-                            <input type="hidden" name="postid" value="{{ postInfo.postid }}">
-                            <span id="like-message" class="emoji" style="display: none;">&#x1F44D;</span>
-                            <button type="submit" class="like-button">Like</button>
-                        </form>
-                        
-                        <form action="/record-unlike" method="post" onsubmit="showUnlikedMessage()" id="undo-like-form">
-                            <!-- Assign the postid specific to the post -->
-                            <input type="hidden" name="postid" value="{{ postInfo.postid }}">
-                            <span id="unlike-message" class="emoji" style="display: none;">&#x1F44E;</span>
-                            <button type="submit" class="dislike-button">Undo Like</button>
-                        </form>
-                       
-                    </div>
-                </div>
-            {% endfor %}
-        </div>
 
-        <!-- Quiz 
-        <div id="user-list">
-            <span>Timed Quiz</span>
-            <form action="/start_quiz" method="post">
-                <button type="submit">Start Quiz</button>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <span class="site-name">Forum<span class="accent">Board</span></span>
+        <div class="nav-user">
+            <span class="welcome-text">Welcome, {{Username}}!</span>
+            <form action="/logout" method="post">
+                <button type="submit" class="btn-logout">Logout</button>
             </form>
         </div>
-        -->
+    </nav>
+
+    <!-- Feed -->
+    <div class="feed-container">
+
+        <button class="btn-new-post" onclick="newPost()">+ New Post</button>
+
+        {% for postInfo in postsInfo %}
+        <div class="post-card" onclick="post_navigate()">
+            <div class="post-body">
+
+                <div class="post-content">
+                    <h2 class="post-title">{{postInfo.postTitle}}</h2>
+                    <p class="post-meta">Posted by {{postInfo.username}} &middot; {{postInfo.time}}</p>
+                    <p class="post-desc">{{postInfo.postDesc}}</p>
+
+                    <div class="post-footer">
+                        <span class="likes-count">&#9829; <span class="like-count">{{postInfo.likes}}</span></span>
+
+                        <div class="like-actions">
+                            <form action="/record-like" method="post" onsubmit="showLikedMessage()" id="like-form">
+                                <input type="hidden" name="postid" value="{{ postInfo.postid }}">
+                                <span id="like-message" class="emoji" style="display: none;">&#x1F44D;</span>
+                                <button type="submit" class="btn-like">Like</button>
+                            </form>
+
+                            <form action="/record-unlike" method="post" onsubmit="showUnlikedMessage()" id="undo-like-form">
+                                <input type="hidden" name="postid" value="{{ postInfo.postid }}">
+                                <span id="unlike-message" class="emoji" style="display: none;">&#x1F44E;</span>
+                                <button type="submit" class="btn-unlike">Undo Like</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                {% if postInfo.image_message or postInfo.video_message %}
+                <div class="post-media">
+                    {% if postInfo.image_message %}
+                    <img src="{{ postInfo.image_message }}" alt="Post Image">
+                    {% endif %}
+                    {% if postInfo.video_message %}
+                    <video controls>
+                        <source src="{{ postInfo.video_message }}" type="video/mp4">
+                    </video>
+                    {% endif %}
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+        {% endfor %}
+
     </div>
+
     <script src="../static/all_functions.js"></script>
 </body>
 </html>
